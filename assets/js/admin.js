@@ -234,13 +234,23 @@
 			).then(
 				function ( resp ) {
 					if ( ! resp.success ) {
-							log( 'ERROR: ' + ( resp.data || 'Unknown error' ) );
+							var errMsg = resp.data || 'Unknown error';
+							statusP2.textContent = errMsg;
+							log( 'ERROR: ' + errMsg );
 							resetBtn();
 							return;
 					}
 
 					var ids   = resp.data.attachment_ids;
 					var total = ids.length;
+
+					if ( 0 === total ) {
+							statusP2.textContent = 'No convertible images found.';
+							log( 'No convertible images found.' );
+							resetBtn();
+							return;
+					}
+
 					log( 'Found ' + total + ' attachment(s) to convert.' );
 
 					var done       = 0;

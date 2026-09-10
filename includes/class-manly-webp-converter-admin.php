@@ -92,7 +92,7 @@ class Manly_WebP_Converter_Admin {
 	 * @return array
 	 */
 	public static function add_settings_link( $links ) {
-		$settings_link = '<a href="' . esc_url( admin_url( 'tools.php?page=manly-webp-converter' ) ) . '">' . esc_html__( 'Settings', 'manly-webp-converter' ) . '</a>';
+		$settings_link = '<a href="' . esc_url( admin_url( 'upload.php?page=manly-webp-converter' ) ) . '">' . esc_html__( 'Settings', 'manly-webp-converter' ) . '</a>';
 		array_unshift( $links, $settings_link );
 		return $links;
 	}
@@ -104,9 +104,9 @@ class Manly_WebP_Converter_Admin {
 	 * @return void
 	 */
 	public static function add_menu_page() {
-		self::$page_hook = add_management_page(
+		self::$page_hook = add_media_page(
 			__( 'Manly WebP Converter', 'manly-webp-converter' ),
-			__( 'Manly WebP Converter', 'manly-webp-converter' ),
+			__( 'WebP converter', 'manly-webp-converter' ),
 			'manage_options',
 			'manly-webp-converter',
 			array( __CLASS__, 'render_page' )
@@ -137,10 +137,6 @@ class Manly_WebP_Converter_Admin {
 			$ids = $converter->get_post_attachment_ids( $post_id );
 		} else {
 			$ids = $converter->get_all_image_attachment_ids();
-		}
-
-		if ( empty( $ids ) ) {
-			wp_send_json_error( __( 'No convertible images found.', 'manly-webp-converter' ) );
 		}
 
 		wp_send_json_success(
@@ -334,13 +330,13 @@ class Manly_WebP_Converter_Admin {
 					<div id="manly-webp-converter-bar"
 						style="background:#0073aa; height:100%; width:0%; transition:width 0.3s;"></div>
 				</div>
-				<p id="manly-webp-converter-status"></p>
 			</div>
 
 			<div id="manly-webp-converter-log" style="margin-top:20px;">
 				<h3><?php esc_html_e( 'Log', 'manly-webp-converter' ); ?></h3>
 				<textarea id="manly-webp-converter-log-area" readonly rows="15"
 					style="width:100%; max-width:800px; font-family:monospace; font-size:12px;"></textarea>
+				<p id="manly-webp-converter-status" style="margin-top:10px; font-size:16px; font-weight:600; color:#000;"></p>
 			</div>
 			</div><!-- #manly-webp-main -->
 		</div>

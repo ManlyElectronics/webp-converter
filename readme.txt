@@ -4,7 +4,7 @@ Tags: webp, media, image optimization, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,7 +48,7 @@ After each conversion, the plugin searches `post_content` and `post_excerpt` acr
 
 1. Upload the plugin folder to the /wp-content/plugins/ directory.
 2. Activate the plugin through the Plugins menu in WordPress.
-3. Go to Tools > Manly WebP Converter.
+3. Go to Media > WebP converter.
 
 == Frequently Asked Questions ==
 
@@ -63,6 +63,10 @@ Yes. Enable Keep Originals in the tool before conversion.
 This plugin is primarily designed for WooCommerce stores. While the All Images mode covers the entire media library, the core workflow and Single Product mode are built around WooCommerce product images. More detailed guidance will be added in a future update.
 
 == Changelog ==
+
+= 1.0.6 =
+- Changed: Settings page moved from Tools to Media menu (now labeled "WebP converter").
+- Fixed other interface wording and layout
 
 = 1.0.5 =
 - Updated: Tested up to WordPress 7.1.
