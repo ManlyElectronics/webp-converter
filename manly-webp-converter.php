@@ -19,6 +19,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Keep this plugin's interface in its original English text.
+add_filter(
+	'override_load_textdomain',
+	static function ( $override, $domain ) {
+		if ( 'manly-webp-converter' === $domain ) {
+			return true;
+		}
+
+		return $override;
+	},
+	10,
+	2
+);
+
+unload_textdomain( 'manly-webp-converter' );
+
 define( 'MANLY_WEBP_CONVERTER_VERSION', '1.0.6' );
 define( 'MANLY_WEBP_CONVERTER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MANLY_WEBP_CONVERTER_URL', plugin_dir_url( __FILE__ ) );
