@@ -4,7 +4,7 @@ Tags: webp, media, image optimization, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ Yes. Enable Keep Originals in the tool before conversion.
 This plugin is primarily designed for WooCommerce stores. While the All Images mode covers the entire media library, the core workflow and Single Product mode are built around WooCommerce product images. More detailed guidance will be added in a future update.
 
 == Changelog ==
+
+= 1.0.7 =
+- Changed: Removed translation function calls; interface strings are now plain English.
 
 = 1.0.6 =
 - Changed: Settings page moved from Tools to Media menu (now labeled "WebP converter").
