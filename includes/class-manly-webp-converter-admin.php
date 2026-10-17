@@ -72,11 +72,11 @@ class Manly_WebP_Converter_Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'manly_webp_converter_nonce' ),
 				'i18n'    => array(
-					'reanalyze'    => __( 'Re-analyze', 'manly-webp-converter' ),
-					'stopping'     => __( 'Stopping…', 'manly-webp-converter' ),
-					'stop'         => __( 'Stop', 'manly-webp-converter' ),
-					'start'        => __( 'Start Conversion', 'manly-webp-converter' ),
-					'analyzeFirst' => __( 'Please click "Analyze last 10 pages / products" first to choose a page.', 'manly-webp-converter' ),
+					'reanalyze'    => 'Re-analyze',
+					'stopping'     => 'Stopping…',
+					'stop'         => 'Stop',
+					'start'        => 'Start Conversion',
+					'analyzeFirst' => 'Please click "Analyze last 10 pages / products" first to choose a page.',
 				),
 			)
 		);
@@ -92,7 +92,7 @@ class Manly_WebP_Converter_Admin {
 	 * @return array
 	 */
 	public static function add_settings_link( $links ) {
-		$settings_link = '<a href="' . esc_url( admin_url( 'upload.php?page=manly-webp-converter' ) ) . '">' . esc_html__( 'Settings', 'manly-webp-converter' ) . '</a>';
+		$settings_link = '<a href="' . esc_url( admin_url( 'upload.php?page=manly-webp-converter' ) ) . '">Settings</a>';
 		array_unshift( $links, $settings_link );
 		return $links;
 	}
@@ -105,8 +105,8 @@ class Manly_WebP_Converter_Admin {
 	 */
 	public static function add_menu_page() {
 		self::$page_hook = add_media_page(
-			__( 'Manly WebP Converter', 'manly-webp-converter' ),
-			__( 'WebP converter', 'manly-webp-converter' ),
+			'Manly WebP Converter',
+			'WebP converter',
 			'manage_options',
 			'manly-webp-converter',
 			array( __CLASS__, 'render_page' )
@@ -123,7 +123,7 @@ class Manly_WebP_Converter_Admin {
 		check_ajax_referer( 'manly_webp_converter_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'manly-webp-converter' ) );
+			wp_send_json_error( 'Permission denied.' );
 		}
 
 		$mode       = sanitize_text_field( wp_unslash( $_POST['mode'] ?? 'product' ) );
@@ -157,7 +157,7 @@ class Manly_WebP_Converter_Admin {
 		check_ajax_referer( 'manly_webp_converter_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'manly-webp-converter' ) );
+			wp_send_json_error( 'Permission denied.' );
 		}
 
 		$attachment_id  = absint( $_POST['attachment_id'] ?? 0 );
@@ -200,7 +200,7 @@ class Manly_WebP_Converter_Admin {
 		check_ajax_referer( 'manly_webp_converter_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'manly-webp-converter' ) );
+			wp_send_json_error( 'Permission denied.' );
 		}
 
 		$converter           = new Manly_WebP_Converter();
@@ -255,49 +255,49 @@ class Manly_WebP_Converter_Admin {
 	public static function render_page() {
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Manly WebP Converter', 'manly-webp-converter' ); ?></h1>
+			<h1>Manly WebP Converter</h1>
 
 			<div id="manly-webp-main">
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Mode', 'manly-webp-converter' ); ?></th>
+					<th scope="row">Mode</th>
 					<td>
 						<div id="manly-webp-converter-mode" style="display:inline-flex; border:1px solid #8c8f94; border-radius:3px; overflow:hidden;">
 							<label style="margin:0;">
 								<input type="radio" name="manly_webp_mode" value="post" checked style="position:absolute;opacity:0;width:0;height:0;">
-								<span class="manly-webp-mode-btn" data-value="post" style="display:block;padding:4px 12px;cursor:pointer;background:#0073aa;color:#fff;"><?php esc_html_e( 'Test on Single Page', 'manly-webp-converter' ); ?></span>
+								<span class="manly-webp-mode-btn" data-value="post" style="display:block;padding:4px 12px;cursor:pointer;background:#0073aa;color:#fff;">Test on Single Page</span>
 							</label>
 							<label style="margin:0; border-left:1px solid #8c8f94;">
 								<input type="radio" name="manly_webp_mode" value="all" style="position:absolute;opacity:0;width:0;height:0;">
-								<span class="manly-webp-mode-btn" data-value="all" style="display:block;padding:4px 12px;cursor:pointer;background:#f6f7f7;"><?php esc_html_e( 'All Images', 'manly-webp-converter' ); ?></span>
+								<span class="manly-webp-mode-btn" data-value="all" style="display:block;padding:4px 12px;cursor:pointer;background:#f6f7f7;">All Images</span>
 							</label>
 						</div>
 					</td>
 				</tr>
 				<tr id="manly-webp-converter-post-row">
 					<th scope="row">
-						<label for="manly-webp-converter-post"><?php esc_html_e( 'Page / Post / Product', 'manly-webp-converter' ); ?></label>
+						<label for="manly-webp-converter-post">Page / Post / Product</label>
 					</th>
 					<td>
 						<button id="manly-webp-analyze" class="button">
-							<?php esc_html_e( 'Analyze last 10 pages / products', 'manly-webp-converter' ); ?>
+							Analyze last 10 pages / products
 						</button>
 						<span id="manly-webp-analyzing" style="display:none; margin-left:8px; vertical-align:middle;">
 							<span class="spinner is-active" style="float:none; vertical-align:middle;"></span>
-							<?php esc_html_e( 'Analyzing…', 'manly-webp-converter' ); ?>
+							Analyzing…
 						</span>
 						<select id="manly-webp-converter-post" style="display:none;"></select>
 						<a id="manly-webp-converter-post-link" href="#" target="_blank" rel="noopener"
-							style="margin-left:8px; display:none;"><?php esc_html_e( 'View', 'manly-webp-converter' ); ?> &rarr;</a>
+							style="margin-left:8px; display:none;">View &rarr;</a>
 						<span id="manly-webp-no-posts" style="display:none; margin-left:8px;">
-							<em><?php esc_html_e( 'No pages, posts or products with non-WebP images found.', 'manly-webp-converter' ); ?></em>
+							<em>No pages, posts or products with non-WebP images found.</em>
 						</span>
 						<p id="manly-webp-stats" style="display:none; margin:6px 0 0; color:#646970;"></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="manly-webp-converter-quality"><?php esc_html_e( 'WebP Quality', 'manly-webp-converter' ); ?></label>
+						<label for="manly-webp-converter-quality">WebP Quality</label>
 					</th>
 					<td>
 						<input type="range" id="manly-webp-converter-quality" min="50" max="100" value="80"
@@ -306,11 +306,11 @@ class Manly_WebP_Converter_Admin {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Keep Originals', 'manly-webp-converter' ); ?></th>
+					<th scope="row">Keep Originals</th>
 					<td>
 						<label>
 							<input type="checkbox" id="manly-webp-converter-keep" checked>
-							<?php esc_html_e( 'Keep original files after conversion (recommended for testing).', 'manly-webp-converter' ); ?>
+							Keep original files after conversion (recommended for testing).
 						</label>
 					</td>
 				</tr>
@@ -319,13 +319,13 @@ class Manly_WebP_Converter_Admin {
 
 			<p>
 				<button id="manly-webp-converter-start" class="button button-primary">
-					<?php esc_html_e( 'Start Conversion', 'manly-webp-converter' ); ?>
+					Start Conversion
 				</button>
-				<span id="manly-webp-stop-note" style="display:none; margin-left:10px; color:#646970; font-style:italic;"><?php esc_html_e( 'Already-converted images are saved &#8212; you can safely continue later.', 'manly-webp-converter' ); ?></span>
+				<span id="manly-webp-stop-note" style="display:none; margin-left:10px; color:#646970; font-style:italic;">Already-converted images are saved &#8212; you can safely continue later.</span>
 			</p>
 
 			<div id="manly-webp-converter-progress" style="display:none; margin-top:20px;">
-				<h3><?php esc_html_e( 'Progress', 'manly-webp-converter' ); ?></h3>
+				<h3>Progress</h3>
 				<div style="background:#e0e0e0; border-radius:4px; overflow:hidden; height:24px; max-width:600px;">
 					<div id="manly-webp-converter-bar"
 						style="background:#0073aa; height:100%; width:0%; transition:width 0.3s;"></div>
@@ -333,7 +333,7 @@ class Manly_WebP_Converter_Admin {
 			</div>
 
 			<div id="manly-webp-converter-log" style="margin-top:20px;">
-				<h3><?php esc_html_e( 'Log', 'manly-webp-converter' ); ?></h3>
+				<h3>Log</h3>
 				<textarea id="manly-webp-converter-log-area" readonly rows="15"
 					style="width:100%; max-width:800px; font-family:monospace; font-size:12px;"></textarea>
 				<p id="manly-webp-converter-status" style="margin-top:10px; font-size:16px; font-weight:600; color:#000;"></p>
