@@ -20,14 +20,14 @@ Manly WebP Converter converts images to the modern WebP format. For example, a s
 ## Requirements
 
 - WordPress 6.0+
-- PHP 7.2+
+- PHP 7.4+
 - PHP **GD** extension with WebP support (`imagewebp()`)
 
 ## Installation
 
 1. Upload the plugin folder to `/wp-content/plugins/`
 2. Activate through the **Plugins** menu in WordPress
-3. Go to **Tools > Manly WebP Converter**
+3. Go to **Media > WebP converter**
 
 ## Conversion Modes
 
@@ -41,6 +41,14 @@ After conversion, the plugin rewrites image references in `post_content` and `po
 1. Run conversion with **Keep Originals** enabled
 2. Check your site visually, especially pages built with a page builder
 3. Only disable Keep Originals once you are confident no stale URLs remain in post meta
+
+## Changelog
+
+### 1.0.8
+
+- Decode each registered image size using its actual MIME type, supporting mixed-format client-side uploads.
+- Preserve existing WebP image sizes without overwriting them.
+- Tested up to WordPress 7.2 after compatibility testing with WordPress 7.2 RC3.
 
 ## License
 

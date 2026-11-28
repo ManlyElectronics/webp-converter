@@ -402,7 +402,11 @@ class Manly_WebP_Converter {
 					continue;
 				}
 
-				$size_result = $this->convert_file( $size_path, $mime );
+				$size_mime = wp_get_image_mime( $size_path );
+				if ( 'image/webp' === $size_mime ) {
+					continue;
+				}
+				$size_result = $this->convert_file( $size_path, $size_mime );
 				if ( $size_result['success'] ) {
 					$old_size_url  = $base_url . $file_dir . $size_data['file'];
 					$new_size_file = $this->swap_extension( $size_data['file'], 'webp' );

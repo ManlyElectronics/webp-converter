@@ -2,9 +2,9 @@
 Contributors: DimitriAus
 Tags: webp, media, image optimization, woocommerce
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,11 @@ Yes. Enable Keep Originals in the tool before conversion.
 This plugin is primarily designed for WooCommerce stores. While the All Images mode covers the entire media library, the core workflow and Single Product mode are built around WooCommerce product images. More detailed guidance will be added in a future update.
 
 == Changelog ==
+
+= 1.0.8 =
+- Fixed: Decode each registered image size using its actual MIME type, supporting mixed-format client-side uploads.
+- Fixed: Preserve existing WebP image sizes without overwriting them.
+- Updated: Tested up to WordPress 7.2 after compatibility testing with WordPress 7.2 RC3.
 
 = 1.0.7 =
 - Changed: Removed translation function calls; interface strings are now plain English.
